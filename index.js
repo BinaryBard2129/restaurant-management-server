@@ -50,7 +50,7 @@ async function run() {
 app.get('/foods/:id', async (req, res) => {
   const id = req.params.id;
 
-  // Validate ObjectId format
+  
   if (!ObjectId.isValid(id)) {
     return res.status(400).send({ message: "Invalid food ID" });
   }
