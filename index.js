@@ -37,7 +37,7 @@ async function run() {
     const ordersCollection = db.collection("orders");
     
 
-    // Example route to get top foods
+    
     app.get('/foods', async (req, res) => {
   try {
     const foods = await foodsCollection.find().toArray();
