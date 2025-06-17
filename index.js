@@ -16,7 +16,7 @@ const secret = process.env.ACCESS_TOKEN_SECRET;
 app.use(cors());
 app.use(express.json());
 
-// MongoDB setup
+
 const uri = `mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASS}@binarybard.9ppt338.mongodb.net/?retryWrites=true&w=majority&appName=BinaryBard`;
 const client = new MongoClient(uri, {
   serverApi: {
