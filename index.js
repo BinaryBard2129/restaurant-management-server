@@ -12,7 +12,7 @@ const app = express();
 const port = process.env.PORT || 5000;
 const secret = process.env.ACCESS_TOKEN_SECRET;
 
-// Middleware
+
 app.use(cors());
 app.use(express.json());
 
