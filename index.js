@@ -178,7 +178,7 @@ app.delete('/foods/:id', async (req, res) => {
   }
 });
 
-    // Root
+    
     app.get('/', (req, res) => {
       res.send('🍽️ Restaurant Backend is running');
     });
@@ -190,7 +190,7 @@ app.delete('/foods/:id', async (req, res) => {
 
 run();
 
-// Start server
+
 app.listen(port, () => {
   console.log(`🚀 Server is running on port ${port}`);
 });
