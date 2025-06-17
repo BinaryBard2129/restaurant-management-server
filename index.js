@@ -80,7 +80,7 @@ app.get('/orders', async (req, res) => {
   }
 });
 
-// Delete an order by ID
+
 app.delete('/orders/:id', async (req, res) => {
   const id = req.params.id;
 
@@ -139,7 +139,7 @@ app.get('/my-foods', async (req, res) => {
   }
 
   try {
-    const foods = await foodsCollection.find({ userEmail: userEmail }).toArray(); // ✅ Fix here
+    const foods = await foodsCollection.find({ userEmail: userEmail }).toArray(); 
     res.send(foods);
   } catch (error) {
     res.status(500).send({ error: "Failed to fetch user's foods" });
