@@ -66,6 +66,23 @@ app.get('/foods/:id', async (req, res) => {
   }
 });
 
+app.put('/foods/:id', async (req, res) => {
+  const id = req.params.id;
+  const updatedFood = req.body;
+
+  try {
+    const result = await foodsCollection.updateOne(
+      { _id: new ObjectId(id) },
+      { $set: updatedFood }
+    );
+
+    res.send(result); 
+  } catch (error) {
+    res.status(500).send({ message: "Failed to update food item", error: error.message });
+  }
+});
+
+
 app.get('/orders', async (req, res) => {
   const userEmail = req.query.userEmail;
   if (!userEmail) {
@@ -180,11 +197,11 @@ app.delete('/foods/:id', async (req, res) => {
 
     
     app.get('/', (req, res) => {
-      res.send('🍽️ Restaurant Backend is running');
+      res.send(' Restaurant Backend is running');
     });
 
   } catch (err) {
-    console.error("❌ Error connecting to MongoDB:", err);
+    console.error(" Error connecting to MongoDB:", err);
   }
 }
 
@@ -192,5 +209,5 @@ run();
 
 
 app.listen(port, () => {
-  console.log(`🚀 Server is running on port ${port}`);
+  console.log(`Server is running on port ${port}`);
 });
